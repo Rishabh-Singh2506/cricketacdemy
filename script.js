@@ -22,7 +22,7 @@ function show(id) {
   if (target) target.classList.remove("hidden");
 
   // Update active nav button
-  ["home","signup","login","admin"].forEach(key => {
+  ["home", "signup", "login", "admin"].forEach(key => {
     const btn = document.getElementById("nav-" + key);
     if (btn) btn.classList.toggle("active", key === id);
   });
@@ -31,7 +31,7 @@ function show(id) {
   if (id === "signup") checkAdmissionStatus();
 
   // Scroll to section (not top of page)
-  target.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function logout() {
@@ -166,7 +166,7 @@ document.getElementById("signupForm").onsubmit = async (e) => {
 
   // Basic validation
   const phone = document.getElementById("phone").value.trim();
-  const age = parseInt(document.getElementById("age").value);
+  const age = parseInt(document.getElementById("age").value, 10);
 
   if (!/^\d{10}$/.test(phone)) {
     submitMsg.innerHTML = `<div class="msg-error">❌ Please enter a valid 10-digit mobile number.</div>`;
@@ -210,14 +210,12 @@ document.getElementById("signupForm").onsubmit = async (e) => {
   players.push(playerData);
   localStorage.setItem("sca_players", JSON.stringify(players));
 
-  // Send Telegram notification (non-blocking)
-  sendTelegram(playerData);
+  // Send Telegram notification and show status
+  const sent = await sendTelegram(playerData);
 
-  // Show success
-  submitMsg.innerHTML = `
-    <div class="msg-success">
-      ✅ Registration submitted! Your Reg No: <strong>${reg}</strong>
-    </div>`;
+  submitMsg.innerHTML = sent
+    ? `<div class="msg-success">✅ Registration submitted & Telegram notified! Reg No: <strong>${reg}</strong></div>`
+    : `<div class="msg-success">✅ Registration saved! Reg No: <strong>${reg}</strong> (Telegram alert pending)</div>`;
 
   e.target.reset();
 };
@@ -233,12 +231,11 @@ async function sendTelegram(data) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data)
     });
-    if (!res.ok) {
-      console.warn("Telegram API responded with:", res.status);
-    }
+    const result = await res.json();
+    return res.ok && result.success;
   } catch (err) {
     console.error("Telegram send failed:", err);
-    // Silent fail — user registration already saved locally
+    return false;
   }
 }
 
@@ -288,7 +285,7 @@ function exportCSV() {
     return;
   }
 
-  const headers = ["Reg No","Name","Age","Parent","Phone","Address","Timing","Latitude","Longitude","Map","Date"];
+  const headers = ["Reg No", "Name", "Age", "Parent", "Phone", "Address", "Timing", "Latitude", "Longitude", "Map", "Date"];
   const rows = players.map(p => [
     p.reg, p.name, p.age, p.parent, p.phone,
     `"${p.address}"`, p.timing, p.latitude, p.longitude,
@@ -301,7 +298,7 @@ function exportCSV() {
 
   const a = document.createElement("a");
   a.href = url;
-  a.download = `SCA_Players_${new Date().toISOString().slice(0,10)}.csv`;
+  a.download = `SCA_Players_${new Date().toISOString().slice(0, 10)}.csv`;
   a.click();
   URL.revokeObjectURL(url);
 }
