@@ -143,7 +143,9 @@
     .btn-submit { width: 100%; margin-top: 6px; }
 
     /* PAGE SECTIONS (shown one at a time by script.js) */
-    #home, #signup, #login, #admin { scroll-margin-top: var(--nav-h); }
+    #signup, #login, #admin { scroll-margin-top: var(--nav-h); }
+    /* script.js scrolls to #home on load: this margin makes it stop at the top, with the slideshow in view */
+    #home { scroll-margin-top: 400px; }
     #signup, #login, #admin { padding: clamp(36px, 6vw, 72px) var(--gutter); min-height: calc(100vh - var(--nav-h)); }
     .band { padding: clamp(52px, 7vw, 96px) var(--gutter); }
     .section-header { margin-bottom: clamp(24px, 3.5vw, 40px); }
@@ -172,11 +174,12 @@
     .stat-num { font: 700 3.2rem/1 var(--font-title); }
     .stat-label { color: var(--on-green); line-height: 1.3; }
 
-    /* PHOTO STRIP */
+    /* PHOTO SLIDESHOW */
     .ticker-section {
       overflow-x: auto;
       overflow-y: hidden;
-      padding: clamp(28px, 4vw, 48px) 0 0;
+      padding: 14px 0;
+      background: var(--green-deep);
       user-select: none;
       cursor: grab;
       scrollbar-width: none;
@@ -184,14 +187,14 @@
 
     .ticker-section::-webkit-scrollbar { display: none; }
     .ticker-section:active { cursor: grabbing; }
-    .ticker-track { display: flex; width: max-content; animation: moveRightToLeft 70s linear infinite; }
+    .ticker-track { display: flex; width: max-content; animation: moveRightToLeft 56s linear infinite; }
     @keyframes moveRightToLeft { to { transform: translateX(-50%); } }
-    .ticker-section:hover .ticker-track, .ticker-section:focus-within .ticker-track, .ticker-section.is-paused .ticker-track { animation-play-state: paused; }
+    .ticker-section:hover .ticker-track, .ticker-section.is-paused .ticker-track { animation-play-state: paused; }
 
-    .ticker-card { flex: none; width: clamp(260px, 27vw, 360px); margin-right: 16px; text-align: left; }
-    .ticker-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; pointer-events: none; }
-    .ticker-overlay { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; font-weight: 600; }
-    .ticker-overlay i { color: var(--mint); }
+    .ticker-card { position: relative; flex: none; width: 250px; height: 160px; margin-right: 16px; border-radius: 10px; overflow: hidden; }
+    .ticker-card img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .ticker-overlay { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 8px; padding: 12px; background: linear-gradient(to top, rgba(4, 22, 15, .88), transparent 60%); color: #fff; font-size: .88rem; font-weight: 600; text-align: left; }
+    .ticker-overlay i { padding-bottom: 5px; font-size: .8rem; color: var(--mint); }
 
     /* FACILITIES */
     .facility-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
@@ -237,6 +240,8 @@
     .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
     .form-group { margin-bottom: 18px; }
     .form-group label { display: block; margin-bottom: 6px; font-size: .92rem; font-weight: 600; }
+
+    .form-group label i { width: 20px; color: var(--mint); }
 
     .form-group input, .form-group select {
       width: 100%;
@@ -303,8 +308,8 @@
       .nav-links { margin-left: auto; }
       .nav-btn:not(.nav-cta) { display: none; }
       .hero-main, .cta-banner { grid-template-columns: minmax(0, 1fr); gap: 0; }
-      .hero-photo { order: -1; min-height: 0; height: 290px; margin: 0 calc(var(--gutter) * -1); }
-      .hero-photo img { object-position: 50% 22%; }
+      .hero-photo { order: -1; min-height: 0; height: 220px; margin: 0 calc(var(--gutter) * -1); }
+      .hero-photo img { object-position: 50% 12%; }
       .hero-copy { padding: 28px 0 36px; }
       .hero-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .stat { flex-direction: column; align-items: flex-start; gap: 4px; padding: 18px 8px 18px 0; }
@@ -328,7 +333,6 @@
 
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; }
-      .ticker-track { animation: none; }
     }
   </style>
 </head>
@@ -348,9 +352,9 @@
   <div class="nav-inner">
     <div class="logo"><svg aria-hidden="true"><use href="#mark"/></svg> StepUp</div>
     <div class="nav-links">
-      <button onclick="show('home')" class="nav-btn active" id="nav-home">Home</button>
-      <button onclick="show('signup')" class="nav-btn nav-cta" id="nav-signup">Register</button>
-      <button onclick="show('login')" class="nav-btn" id="nav-login">Admin</button>
+      <button onclick="show('home')" class="nav-btn active" id="nav-home"><i class="fa-solid fa-house"></i> Home</button>
+      <button onclick="show('signup')" class="nav-btn nav-cta" id="nav-signup"><i class="fa-solid fa-user-plus"></i> Register</button>
+      <button onclick="show('login')" class="nav-btn" id="nav-login"><i class="fa-solid fa-shield-halved"></i> Admin</button>
       <button onclick="logout()" class="nav-btn logout-btn" title="Logout" aria-label="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
     </div>
     <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
@@ -365,6 +369,92 @@
   <button onclick="show('signup');toggleMenu()"><i class="fa-solid fa-user-plus"></i> Register</button>
   <button onclick="show('login');toggleMenu()"><i class="fa-solid fa-shield-halved"></i> Admin Login</button>
   <button onclick="logout();toggleMenu()" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+</div>
+
+<!-- PHOTO SLIDESHOW: the same five photos repeated four times for a seamless loop -->
+<div class="ticker-section" id="tickerWrapper">
+  <div class="ticker-track" id="tickerTrack">
+    <button class="ticker-card" onclick="openImageModal(this)">
+      <img src="images/1.jpg" alt="Batting Net Sessions">
+      <span class="ticker-overlay"><i class="fa-solid fa-expand"></i> Batting Net Sessions</span>
+    </button>
+    <button class="ticker-card" onclick="openImageModal(this)">
+      <img src="images/2.jpg" alt="Astro Turf Ground">
+      <span class="ticker-overlay"><i class="fa-solid fa-expand"></i> Astro Turf Ground</span>
+    </button>
+    <button class="ticker-card" onclick="openImageModal(this)">
+      <img src="images/3.jpg" alt="Fitness & Conditioning">
+      <span class="ticker-overlay"><i class="fa-solid fa-expand"></i> Fitness & Drills</span>
+    </button>
+    <button class="ticker-card" onclick="openImageModal(this)">
+      <img src="images/4.jpg" alt="Pace & Spin Bowling Drills">
+      <span class="ticker-overlay"><i class="fa-solid fa-expand"></i> Bowling Drills</span>
+    </button>
+    <button class="ticker-card" onclick="openImageModal(this)">
+      <img src="images/5.jpg" alt="Weekly Match Practice">
+      <span class="ticker-overlay"><i class="fa-solid fa-expand"></i> Weekly Matches</span>
+    </button>
+    <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
+      <img src="images/1.jpg" alt="Batting Net Sessions">
+      <span class="ticker-overlay"><i class="fa-solid fa-expand"></i> Batting Net Sessions</span>
+    </button>
+    <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
+      <img src="images/2.jpg" alt="Astro Turf Ground">
+      <span class="ticker-overlay"><i class="fa-solid fa-expand"></i> Astro Turf Ground</span>
+    </button>
+    <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
+      <img src="images/3.jpg" alt="Fitness & Conditioning">
+      <span class="ticker-overlay"><i class="fa-solid fa-expand"></i> Fitness & Drills</span>
+    </button>
+    <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
+      <img src="images/4.jpg" alt="Pace & Spin Bowling Drills">
+      <span class="ticker-overlay"><i class="fa-solid fa-expand"></i> Bowling Drills</span>
+    </button>
+    <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
+      <img src="images/5.jpg" alt="Weekly Match Practice">
+      <span class="ticker-overlay"><i class="fa-solid fa-expand"></i> Weekly Matches</span>
+    </button>
+    <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
+      <img src="images/1.jpg" alt="Batting Net Sessions">
+      <span class="ticker-overlay"><i class="fa-solid fa-expand"></i> Batting Net Sessions</span>
+    </button>
+    <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
+      <img src="images/2.jpg" alt="Astro Turf Ground">
+      <span class="ticker-overlay"><i class="fa-solid fa-expand"></i> Astro Turf Ground</span>
+    </button>
+    <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
+      <img src="images/3.jpg" alt="Fitness & Conditioning">
+      <span class="ticker-overlay"><i class="fa-solid fa-expand"></i> Fitness & Drills</span>
+    </button>
+    <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
+      <img src="images/4.jpg" alt="Pace & Spin Bowling Drills">
+      <span class="ticker-overlay"><i class="fa-solid fa-expand"></i> Bowling Drills</span>
+    </button>
+    <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
+      <img src="images/5.jpg" alt="Weekly Match Practice">
+      <span class="ticker-overlay"><i class="fa-solid fa-expand"></i> Weekly Matches</span>
+    </button>
+    <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
+      <img src="images/1.jpg" alt="Batting Net Sessions">
+      <span class="ticker-overlay"><i class="fa-solid fa-expand"></i> Batting Net Sessions</span>
+    </button>
+    <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
+      <img src="images/2.jpg" alt="Astro Turf Ground">
+      <span class="ticker-overlay"><i class="fa-solid fa-expand"></i> Astro Turf Ground</span>
+    </button>
+    <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
+      <img src="images/3.jpg" alt="Fitness & Conditioning">
+      <span class="ticker-overlay"><i class="fa-solid fa-expand"></i> Fitness & Drills</span>
+    </button>
+    <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
+      <img src="images/4.jpg" alt="Pace & Spin Bowling Drills">
+      <span class="ticker-overlay"><i class="fa-solid fa-expand"></i> Bowling Drills</span>
+    </button>
+    <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
+      <img src="images/5.jpg" alt="Weekly Match Practice">
+      <span class="ticker-overlay"><i class="fa-solid fa-expand"></i> Weekly Matches</span>
+    </button>
+  </div>
 </div>
 
 <!-- HOME: script.js hides and shows whole <section> elements, so keep everything
@@ -390,76 +480,6 @@
       <div class="stat"><span class="stat-num">2</span><span class="stat-label">Certified Coaches</span></div>
     </div>
   </header>
-
-  <!-- PHOTO STRIP: the same four photos repeated four times for a seamless loop -->
-  <div class="ticker-section" id="tickerWrapper">
-    <div class="ticker-track" id="tickerTrack">
-      <button class="ticker-card" onclick="openImageModal(this)">
-        <img src="images/1.jpg" alt="Batting Net Sessions">
-        <span class="ticker-overlay">Batting Net Sessions <i class="fa-solid fa-expand"></i></span>
-      </button>
-      <button class="ticker-card" onclick="openImageModal(this)">
-        <img src="images/2.jpg" alt="Astro Turf Ground">
-        <span class="ticker-overlay">Astro Turf Ground <i class="fa-solid fa-expand"></i></span>
-      </button>
-      <button class="ticker-card" onclick="openImageModal(this)">
-        <img src="images/3.jpg" alt="Fitness & Drills">
-        <span class="ticker-overlay">Fitness & Drills <i class="fa-solid fa-expand"></i></span>
-      </button>
-      <button class="ticker-card" onclick="openImageModal(this)">
-        <img src="images/4.jpg" alt="Bowling Drills">
-        <span class="ticker-overlay">Bowling Drills <i class="fa-solid fa-expand"></i></span>
-      </button>
-      <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
-        <img src="images/1.jpg" alt="Batting Net Sessions">
-        <span class="ticker-overlay">Batting Net Sessions <i class="fa-solid fa-expand"></i></span>
-      </button>
-      <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
-        <img src="images/2.jpg" alt="Astro Turf Ground">
-        <span class="ticker-overlay">Astro Turf Ground <i class="fa-solid fa-expand"></i></span>
-      </button>
-      <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
-        <img src="images/3.jpg" alt="Fitness & Drills">
-        <span class="ticker-overlay">Fitness & Drills <i class="fa-solid fa-expand"></i></span>
-      </button>
-      <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
-        <img src="images/4.jpg" alt="Bowling Drills">
-        <span class="ticker-overlay">Bowling Drills <i class="fa-solid fa-expand"></i></span>
-      </button>
-      <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
-        <img src="images/1.jpg" alt="Batting Net Sessions">
-        <span class="ticker-overlay">Batting Net Sessions <i class="fa-solid fa-expand"></i></span>
-      </button>
-      <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
-        <img src="images/2.jpg" alt="Astro Turf Ground">
-        <span class="ticker-overlay">Astro Turf Ground <i class="fa-solid fa-expand"></i></span>
-      </button>
-      <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
-        <img src="images/3.jpg" alt="Fitness & Drills">
-        <span class="ticker-overlay">Fitness & Drills <i class="fa-solid fa-expand"></i></span>
-      </button>
-      <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
-        <img src="images/4.jpg" alt="Bowling Drills">
-        <span class="ticker-overlay">Bowling Drills <i class="fa-solid fa-expand"></i></span>
-      </button>
-      <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
-        <img src="images/1.jpg" alt="Batting Net Sessions">
-        <span class="ticker-overlay">Batting Net Sessions <i class="fa-solid fa-expand"></i></span>
-      </button>
-      <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
-        <img src="images/2.jpg" alt="Astro Turf Ground">
-        <span class="ticker-overlay">Astro Turf Ground <i class="fa-solid fa-expand"></i></span>
-      </button>
-      <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
-        <img src="images/3.jpg" alt="Fitness & Drills">
-        <span class="ticker-overlay">Fitness & Drills <i class="fa-solid fa-expand"></i></span>
-      </button>
-      <button class="ticker-card" onclick="openImageModal(this)" tabindex="-1" aria-hidden="true">
-        <img src="images/4.jpg" alt="Bowling Drills">
-        <span class="ticker-overlay">Bowling Drills <i class="fa-solid fa-expand"></i></span>
-      </button>
-    </div>
-  </div>
 
   <!-- FACILITIES -->
   <div class="band">
@@ -552,30 +572,30 @@
       <form id="signupForm" novalidate>
         <div class="form-row">
           <div class="form-group">
-            <label for="playerName">Player Name</label>
+            <label for="playerName"><i class="fa-solid fa-user"></i> Player Name</label>
             <input id="playerName" placeholder="Full name of the player" required>
           </div>
           <div class="form-group">
-            <label for="age">Age</label>
+            <label for="age"><i class="fa-solid fa-cake-candles"></i> Age</label>
             <input id="age" type="number" min="5" max="18" placeholder="Age (5–18 years)" required>
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label for="parentName">Parent / Guardian Name</label>
+            <label for="parentName"><i class="fa-solid fa-user-group"></i> Parent / Guardian Name</label>
             <input id="parentName" placeholder="Parent or guardian name" required>
           </div>
           <div class="form-group">
-            <label for="phone">Mobile Number</label>
+            <label for="phone"><i class="fa-solid fa-phone"></i> Mobile Number</label>
             <input id="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" required>
           </div>
         </div>
         <div class="form-group full">
-          <label for="address">Address</label>
+          <label for="address"><i class="fa-solid fa-location-dot"></i> Address</label>
           <input id="address" placeholder="Full address" required>
         </div>
         <div class="form-group full">
-          <label for="timing">Preferred Batch Timing</label>
+          <label for="timing"><i class="fa-solid fa-clock"></i> Preferred Batch Timing</label>
           <select id="timing" required>
             <option value="">— Select a timing —</option>
             <option>6:00 AM (Morning)</option>
@@ -602,11 +622,11 @@
   <div class="form-wrapper">
     <form id="loginForm" novalidate>
       <div class="form-group full">
-        <label for="adminEmail">Email Address</label>
+        <label for="adminEmail"><i class="fa-solid fa-envelope"></i> Email Address</label>
         <input id="adminEmail" type="email" placeholder="admin@stepupcricket.in" required>
       </div>
       <div class="form-group full">
-        <label for="adminPass">Password</label>
+        <label for="adminPass"><i class="fa-solid fa-lock"></i> Password</label>
         <input id="adminPass" type="password" placeholder="Enter password" required>
       </div>
       <button type="submit" class="btn-submit"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
