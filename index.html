@@ -5,7 +5,7 @@
   <title>StepUp Cricket Academy | Admissions 2026</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="StepUp Cricket Academy - Professional Under-18 Cricket Training in Prayagraj">
-  <meta name="theme-color" content="#0b3a2a">
+  <meta name="theme-color" content="#072a1e">
 
   <!-- Link preview on WhatsApp / social media -->
   <meta property="og:type" content="website">
@@ -26,16 +26,17 @@
 
   <style>
     :root {
-      color-scheme: light;
+      color-scheme: dark;
       --green: #0b3a2a;
       --green-deep: #072a1e;
       --turf: #1d7a4c;
-      --mist: #eef4ee;
+      --panel: #12503a;
+      --mint: #93dbb0;
       --ball: #d3202f;
       --ball-dark: #ad1522;
-      --ink: #12231b;
-      --muted: #4f6158;
-      --line: #d5e0d7;
+      --ink: #f4faf6;
+      --muted: #c3d9cc;
+      --line: rgba(255, 255, 255, .16);
       --on-green: #c9dcd0;
       --nav-h: 68px;
       --gutter: max(20px, calc((100vw - 1200px) / 2));
@@ -46,7 +47,7 @@
     * { margin: 0; padding: 0; box-sizing: border-box; min-width: 0; }
 
     body {
-      background: #fff;
+      background: var(--green);
       color: var(--ink);
       font: 16px/1.6 var(--font-body);
       overflow-x: clip;
@@ -70,7 +71,7 @@
       z-index: 1000;
       height: var(--nav-h);
       padding: 0 var(--gutter);
-      background: #fff;
+      background: var(--green-deep);
       border-bottom: 1px solid var(--line);
     }
 
@@ -91,7 +92,7 @@
       transition: color .2s, background .2s;
     }
 
-    .nav-btn:hover, .nav-btn.active { color: var(--green); background: var(--mist); }
+    .nav-btn:hover, .nav-btn.active { color: #fff; background: var(--panel); }
     .nav-btn.nav-cta { order: 5; margin-left: 8px; padding: 0 20px; background: var(--ball); color: #fff; }
     .nav-btn.nav-cta:hover { background: var(--ball-dark); }
 
@@ -105,8 +106,8 @@
       display: flex;
       flex-direction: column;
       padding: 8px 20px 16px;
-      background: #fff;
-      box-shadow: 0 16px 32px rgba(7, 42, 30, .18);
+      background: var(--green-deep);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, .4);
     }
 
     .mobile-menu button {
@@ -120,7 +121,7 @@
     }
 
     .mobile-menu button:last-child { border-bottom: none; }
-    .mobile-menu i { width: 20px; text-align: center; color: var(--turf); }
+    .mobile-menu i { width: 20px; text-align: center; color: var(--mint); }
 
     /* BUTTONS */
     .btn-primary, .btn-outline, .btn-submit {
@@ -143,7 +144,7 @@
 
     /* PAGE SECTIONS (shown one at a time by script.js) */
     #home, #signup, #login, #admin { scroll-margin-top: var(--nav-h); }
-    #signup, #login, #admin { padding: clamp(36px, 6vw, 72px) var(--gutter); background: var(--mist); min-height: calc(100vh - var(--nav-h)); }
+    #signup, #login, #admin { padding: clamp(36px, 6vw, 72px) var(--gutter); min-height: calc(100vh - var(--nav-h)); }
     .band { padding: clamp(52px, 7vw, 96px) var(--gutter); }
     .section-header { margin-bottom: clamp(24px, 3.5vw, 40px); }
     .section-header p { margin-top: 8px; color: var(--muted); font-size: 1.05rem; }
@@ -190,13 +191,13 @@
     .ticker-card { flex: none; width: clamp(260px, 27vw, 360px); margin-right: 16px; text-align: left; }
     .ticker-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; pointer-events: none; }
     .ticker-overlay { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; font-weight: 600; }
-    .ticker-overlay i { color: var(--turf); }
+    .ticker-overlay i { color: var(--mint); }
 
     /* FACILITIES */
     .facility-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
-    .facility-card { grid-column: span 3; padding: 24px; border-radius: 8px; background: var(--mist); }
+    .facility-card { grid-column: span 3; padding: 24px; border-radius: 8px; background: var(--panel); }
     .facility-card:nth-child(n + 6) { grid-column: span 4; }
-    .facility-icon { height: 34px; margin-bottom: 18px; font-size: 1.8rem; line-height: 1; color: var(--turf); }
+    .facility-icon { height: 34px; margin-bottom: 18px; font-size: 1.8rem; line-height: 1; color: var(--mint); }
     .facility-icon svg { width: 34px; height: 34px; }
     .facility-card h3 { margin-bottom: 6px; }
     .facility-card p { color: var(--muted); font-size: .95rem; }
@@ -208,30 +209,30 @@
     .facility-card.featured p { color: #e4f3ea; font-size: 1rem; }
 
     /* BATCH TIMINGS */
-    .batches { background: var(--mist); }
-    .batch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 4px solid var(--green); }
+    .batches { background: var(--green-deep); }
+    .batch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 4px solid #fff; }
     .batch { padding: 24px 20px 8px 0; }
-    .batch + .batch { padding-left: 24px; border-left: 1px solid #bccdc0; }
+    .batch + .batch { padding-left: 24px; border-left: 1px solid var(--line); }
     .batch strong { display: block; font: 700 clamp(2.4rem, 4.4vw, 3.6rem)/1 var(--font-title); white-space: nowrap; }
     .batch strong small { font-size: .5em; }
     .batch span { color: var(--muted); }
-    .batch button { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 10px; font-weight: 700; color: var(--ball-dark); }
+    .batch button { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 10px; font-weight: 700; color: var(--mint); }
     .batch button:hover { text-decoration: underline; text-underline-offset: 4px; }
 
     /* CALL TO ACTION */
-    .cta-banner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--green); color: #fff; }
+    .cta-banner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--panel); color: #fff; }
     .cta-text { padding: clamp(44px, 6vw, 88px) clamp(20px, 4vw, 64px) clamp(44px, 6vw, 88px) var(--gutter); align-self: center; }
     .cta-text p { margin: 12px 0 26px; color: var(--on-green); font-size: 1.05rem; }
     .cta-banner img { width: 100%; height: 100%; max-height: 440px; object-fit: cover; }
 
     /* FORMS */
     .form-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
-    .form-info { list-style: none; border-top: 4px solid var(--green); }
-    .form-info li { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid #bccdc0; }
-    .form-info i { width: 20px; padding-top: 5px; text-align: center; color: var(--turf); }
+    .form-info { list-style: none; border-top: 4px solid #fff; }
+    .form-info li { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .form-info i { width: 20px; padding-top: 5px; text-align: center; color: var(--mint); }
     .form-info a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
-    .form-wrapper { padding: clamp(20px, 3.4vw, 40px); border-radius: 8px; background: #fff; box-shadow: 0 12px 40px rgba(11, 58, 42, .1); }
+    .form-wrapper { padding: clamp(20px, 3.4vw, 40px); border-radius: 8px; background: var(--panel); box-shadow: 0 12px 40px rgba(0, 0, 0, .25); }
     #login { display: grid; justify-content: center; align-content: start; grid-template-columns: minmax(0, 440px); }
     .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
     .form-group { margin-bottom: 18px; }
@@ -241,15 +242,15 @@
       width: 100%;
       height: 50px;
       padding: 0 14px;
-      border: 1.5px solid #b4c4b8;
+      border: 1.5px solid #6fa58a;
       border-radius: 6px;
-      background: #fff;
+      background: var(--green-deep);
       color: var(--ink);
       font: inherit;
     }
 
-    .form-group input::placeholder { color: #6d7d74; }
-    .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--turf); box-shadow: 0 0 0 3px rgba(29, 122, 76, .2); }
+    .form-group input::placeholder { color: #a3bfb0; }
+    .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--mint); box-shadow: 0 0 0 3px rgba(147, 219, 176, .3); }
 
     /* Messages created by script.js */
     .msg-success, .msg-error, .msg-warning { padding: 14px 16px; border-radius: 6px; font-size: .95rem; font-weight: 600; text-align: left; }
@@ -263,13 +264,13 @@
     .admin-controls button { min-height: 44px; padding: 0 16px; border-radius: 6px; font-weight: 600; }
     .btn-danger { background: var(--ball); color: #fff; }
     .btn-success { background: var(--turf); color: #fff; }
-    .btn-outline-sm { border: 1.5px solid var(--green); }
+    .btn-outline-sm { border: 1.5px solid rgba(255, 255, 255, .5); }
     .player-count { margin-left: auto; }
-    .table-wrapper { overflow-x: auto; border-radius: 8px; background: #fff; box-shadow: 0 12px 40px rgba(11, 58, 42, .1); }
+    .table-wrapper { overflow-x: auto; border-radius: 8px; background: var(--panel); box-shadow: 0 12px 40px rgba(0, 0, 0, .25); }
     table { width: 100%; min-width: 820px; border-collapse: collapse; text-align: left; }
     th, td { padding: 14px 18px; font-size: .92rem; border-bottom: 1px solid var(--line); }
-    th { background: var(--green); color: #fff; font-weight: 600; }
-    td a { color: var(--turf); font-weight: 600; }
+    th { background: var(--green-deep); color: #fff; font-weight: 600; }
+    td a { color: var(--mint); font-weight: 600; }
 
     /* LIGHTBOX */
     .lightbox-modal { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; padding: 64px 16px 24px; background: rgba(4, 22, 15, .94); }
